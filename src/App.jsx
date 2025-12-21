@@ -16,7 +16,7 @@ const App = () => {
     Getdata()
   }, [index])
   
-  let printUserData = <div className='text-gray-500 absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 font-semibold'>Loading..</div>
+  let printUserData = <div className='text-gray-500  top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 font-semibold'>Loading..</div>
   if(userdata.length>0){
     printUserData = userdata.map((elem,idx)=>{
       return <div key={idx}>
@@ -27,10 +27,10 @@ const App = () => {
   return (
     <div className='bg-black overflow-auto p-4 h-screen text-white'>
       
-        <div className='flex h-[82%] flex-wrap text-white  gap-4 p-2'>
+        <div className='flex h-[80%]  flex-wrap text-white  gap-4 p-2'>
           {printUserData}
         </div>
-        <div className=' flex justify-center item-center gap-6 p-4'>
+        <div className=' flex justify-center items-end gap-3 p-20'>
           <button 
           style={{opacity:index==1?0.5:1}}
           
