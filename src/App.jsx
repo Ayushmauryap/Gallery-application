@@ -1,17 +1,17 @@
 import axios from 'axios';
-import { useState} from 'react'
+import { useState, useCallback } from 'react'
 import {useEffect} from 'react'
 import Card from './components/Card';
 const App = () => {
   const [userdata, setUserData] = useState([])
   const [index, setIndex] = useState(1)
-  const Getdata = async () =>{
+  const Getdata = useCallback(async () =>{
     const logic = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=10`)
     setUserData(logic.data)
     console.log(logic.data);
-    
-    
-  }
+
+
+  }, [index])
   useEffect(() => {
     Getdata()
   }, [index])
@@ -48,12 +48,11 @@ const App = () => {
             Prev
             </button>
             <h4 className='font-semibold text-gray-500'>Page: {index}</h4>
-          <button className='bg-amber-300 text-black rounded px-4 py-2 font-semibold text-sm cursor-pointer active:scale-95' 
+          <button className='bg-amber-300 text-black rounded px-4 py-2 font-semibold text-sm cursor-pointer active:scale-95'
           onClick={()=>{
             console.log("next button click");
             setIndex(index+1)
             setUserData([])
-            printUserData = 'Loading..'
 
           }}>
             Next
